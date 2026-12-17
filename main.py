@@ -1,29 +1,39 @@
-"""The Perfect Iced Matcha Latte in Grams.
+"""One iced matcha latte, weighed in grams instead of guessed.
 
-Writes one short, simple DIY iced matcha latte recipe, with every
-quantity in grams, to /output/entry.txt and prints it to stdout.
-Python 3.13, standard library only, no network.
+Running this writes the recipe to /output/entry.txt and prints it.
+Python 3.13, standard library only, no network access.
 """
 
-from pathlib import Path
+import pathlib
 
-ENTRY = """My iced matcha latte, weighed so I stop guessing.
+MATCHA = 4
+WATER = 60
+MILK = 180
+HONEY = 10
 
-4g ceremonial matcha, 60g water, 180g cold milk, 10g honey.
+RECIPE = (
+    "Iced matcha latte, weighed so it tastes the same every morning.",
+    "Makes one tall glass, about 250g before the ice goes in.",
+    "",
+    f"{MATCHA}g ceremonial matcha, {WATER}g water, {MILK}g cold milk, {HONEY}g honey.",
+    "",
+    "Sift the matcha through a fine strainer into a bowl; clumps never whisk out once wet.",
+    "Pour in the water and whisk a fast M shape for twenty seconds until the surface turns frothy.",
+    "Fill a tall glass with ice, pour in the milk and honey, and stir until the honey disappears.",
+    "Float the matcha on top by pouring it slowly over the back of a spoon, then stir before drinking.",
+    "",
+    "Keep the water at 75°C. Boiling water scorches the matcha and leaves it bitter — I found out the hard way, one lawn-clipping-flavoured morning.",
+)
 
-Sift the matcha into a bowl, add the water, whisk in a quick M for 20 seconds until frothy. Fill a glass with ice, add the milk and honey, stir, then pour the matcha over the back of a spoon so it floats in a green layer. Stir before drinking.
 
-Tip: water at 75°C, never boiling — hotter scalds the matcha and turns it bitter. I learned that the morning mine tasted like lawn clippings."""
-
-
-def main() -> None:
-    output_dir = Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_text(ENTRY, encoding="utf-8")
-    entry_path.chmod(0o644)
-    print(ENTRY)
+def write_entry() -> str:
+    text = "\n".join(RECIPE) + "\n"
+    target = pathlib.Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    target.chmod(0o644)
+    return text
 
 
 if __name__ == "__main__":
-    main()
+    print(write_entry(), end="")
